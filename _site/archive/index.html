@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive | A Night Blog</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="anight.blog RSS Feed" href="/feed.xml">
+</head>
+<body>
+  <header>
+    <h1>A Night Blog</h1>
+    <nav id="main-nav">
+        <a href="/" class=" l1">Home</a>
+        <a href="/about/" class=" l2">About</a>
+        <a href="/archive/" class="active l3">Archive</a>
+        <a href="/tags/" class=" l4">Tags</a>
+        <a href="/links/" class=" l5">Links</a>
+        <a href="/contact/" class=" l6">Contact</a>
+        <a href="/feed.xml" target="new" class="l7"> <img src="/assets/rss.svg" alt="RSS" width="15" height="15" style="vertical-align: middle;"></a>
+    </nav>
+
+
+      <!-- 1. THE HAMBURGER BUTTON -->
+  <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- 2. THE FULLSCREEN MENU -->
+  <nav class="fullscreen-menu">
+    <ul class="menu-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/archive/">Archive</a></li>
+      <li><a href="/tags/">Tags</a></li>
+      <li><a href="/links/">Links</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      
+      <!-- Add your other links here -->
+    </ul>
+  </nav>
+
+
+  </header>
+  
+  <main>
+    
+<h2>Archive</h2>
+
+
+
+
+  
+  
+  
+    
+    
+    <h3>2026</h3>
+    <ul class="archive-list">
+    
+  
+  
+  <li>
+  <a href="/posts/2026/11/first-post/">
+    <!-- Wrap the title in a span -->
+    <span class="gradient">Welcome to anight.blog</span>
+    <time datetime="Wed Nov 25 2026 02:00:00 GMT+0200 (Itä-Euroopan normaaliaika)">25.11.2026</time>
+  </a>
+</li>
+
+
+
+  </ul>
+
+  </main>
+
+  <footer>
+    &copy; 2026 anight.blog
+  </footer>
+
+
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.querySelector('.hamburger-btn');
+    const menu = document.querySelector('.fullscreen-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+      
+      // 1. LOCK OR UNLOCK THE SCROLL
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+
+      // Accessibility updates
+      hamburger.setAttribute('aria-expanded', isOpen);
+      hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('.menu-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('active');
+        hamburger.classList.remove('active');
+        
+        // 2. UNLOCK THE SCROLL WHEN CLOSED
+        document.body.style.overflow = '';
+
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  });
+</script>
+</body>
+</html>
