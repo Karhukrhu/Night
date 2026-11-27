@@ -1,0 +1,183 @@
+---
+layout: base.liquid
+---
+
+{% if warning %}
+<div id="trigger-modal" class="modal-overlay">
+  <div class="modal-content">
+    <h3>Content Warning</h3>
+    <p>{{ warning }}</p>
+    <div class="modal-actions">
+      <button id="btn-back" class="modal-btn">Back</button>
+      <button id="btn-continue" class="modal-btn">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('trigger-modal');
+    
+    // Only run this if the modal actually exists on the page
+    if (modal) {
+      // 1. LOCK THE SCROLL immediately when the page loads
+      document.body.style.overflow = 'hidden'; 
+
+      const btnBack = document.getElementById('btn-back');
+      const btnContinue = document.getElementById('btn-continue');
+
+      // 2. Go back
+      btnBack.addEventListener('click', () => {
+        window.history.back();
+      });
+
+      // 3. Continue and UNLOCK the scroll
+      btnContinue.addEventListener('click', () => {
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // Restores normal scrolling
+      });
+    }
+  });
+</script>
+{% endif %}
+
+
+<article>
+  <header class="post-header">
+    <h2>{{ title }}</h2>
+    <p class="post-date">{{ date | date: "%d.%m.%Y" }}</p>
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  {% if categories and categories.size > 0 %}
+    <div class="post-tags">
+      <div class="tag-cloud">
+        {% for cat in categories %}
+          <a href="/tag/{{ cat }}/" class="tag-item">{{ cat }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+</article>
+
+
+
+<!-- POST NAVIGATION LOGIC -->
+{% assign posts = collections.posts %}
+{% for post in posts %}
+  {% if post.url == page.url %}
+    {% assign prevIndex = forloop.index0 | minus: 1 %}
+    {% assign nextIndex = forloop.index0 | plus: 1 %}
+    
+    {% if prevIndex >= 0 %}
+      {% assign prevPost = posts[prevIndex] %}
+    {% endif %}
+    
+    {% if nextIndex < posts.size %}
+      {% assign nextPost = posts[nextIndex] %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+<!-- POST NAVIGATION HTML -->
+<div class="post-navigation">
+  {% if prevPost %}
+    <a href="{{ prevPost.url }}" class="nav-link prev-link">
+      <span class="nav-label">← Previous Post</span>
+      <span class="nav-title">{{ prevPost.data.title }}</span>
+    </a>
+  {% else %}
+    <div class="nav-spacer"></div> <!-- Keeps layout balanced if there's no previous post -->
+  {% endif %}
+
+  {% if nextPost %}
+    <a href="{{ nextPost.url }}" class="nav-link next-link">
+      <span class="nav-label">Next Post →</span>
+      <span class="nav-title">{{ nextPost.data.title }}</span>
+    </a>
+  {% endif %}
+</div>
+
+
+
+
+<section class="comment-section">
+<h3>Comment this post</h3>
+ <form action="https://api.web3forms.com/submit" method="POST" class="comment-form">
+    <!-- Web3Forms Access Key -->
+    <input type="hidden" name="access_key" value="35d2ade5-daaf-4c4b-adf8-aa5c149083cf">
+    
+    <!-- Hidden fields to tell you which post this is for -->
+    <input type="hidden" name="subject" value="New Comment on {{ title }}">
+    <input type="hidden" name="from_name" value="anight.blog Comment Form">
+    <input type="hidden" name="post_slug" value="{{ page.fileSlug }}">
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="website">Website (Optional)</label>
+      <input type="url" id="website" name="website" placeholder="Website (Optional)">
+    </div>
+
+
+    <div class="form-group">
+      <label for="message">Comment</label>
+      <textarea id="message" name="message" rows="4" placeholder="Your comment" required></textarea>
+    </div>
+
+    <!-- Honeypot to prevent spam bots -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+    <div class="form-group" style="margin-top: 20px;">
+      <label></label> 
+  
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap:5px;">
+        <p style="margin: 0;">Your comment will appear after approval.</p>
+        <button type="submit">Submit</button>
+      </div>
+    </div>
+  </form>
+
+</section>
+
+<section class="comments-display">
+  <h3>Comments</h3>
+  
+  {% assign postComments = comments | where: "postId", page.fileSlug %}
+
+  {% if postComments.size > 0 %}
+    {% for comment in postComments %}
+      <div class="comment-card">
+        <div class="comment-header">
+          <div class="comment-author">{{ comment.author }}</div>
+          <span class="comment-date">{{ comment.date }}</span>
+        </div>
+        <p class="comment-body">{{ comment.content }}</p>
+
+        <!-- LOOP THROUGH REPLIES -->
+        {% if comment.replies and comment.replies.size > 0 %}
+          <div class="replies-container">
+            {% for reply in comment.replies %}
+              <div class="reply-card">
+                <div class="comment-header">
+                  <div class="comment-author">Reply</div>
+                  <span class="comment-date">{{ reply.date }}</span>
+                </div>
+                <p class="comment-body">{{ reply.content }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="no-comments">No comments.</p>
+  {% endif %}
+</section>

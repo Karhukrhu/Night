@@ -1,0 +1,34 @@
+---
+layout: base.liquid
+title: "Archive"
+---
+
+<h2>Archive</h2>
+
+{% assign currentYear = '' %}
+
+{% for post in collections.posts reversed %}
+  {% assign postYear = post.date | date: "%Y" %}
+  
+  {% if postYear != currentYear %}
+    {% if currentYear != '' %}
+      </ul>
+    {% endif %}
+    
+    <h3>{{ postYear }}</h3>
+    <ul class="archive-list">
+    {% assign currentYear = postYear %}
+  {% endif %}
+  
+  <li>
+  <a href="{{ post.url }}">
+    <!-- Wrap the title in a span -->
+    <span class="gradient">{{ post.data.title }}</span>
+    <time datetime="{{ post.date }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+  </a>
+</li>
+{% endfor %}
+
+{% if collections.posts.size > 0 %}
+  </ul>
+{% endif %}

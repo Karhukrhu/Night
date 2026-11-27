@@ -1,0 +1,23 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>anight.blog</title>
+    <link>https://anight.blog/</link>
+
+    {% for post in collections.posts reversed limit: 10 %}
+    <item>
+      <title>{{ post.data.title | escape }}</title>
+      <description><![CDATA[{{ post.data.description }}]]></description>
+      <link>https://anight.blog{{ post.url }}</link>
+      <guid>{{ post.fileSlug | replace: "-", "" | replace: " ", "" }}{{ post.date | date: "%Y%m%d" }}</guid>
+      <pubDate>{{ post.date | date: "%a %d %b %Y, %H:%M:%S %z" }}</pubDate>
+      
+    </item>
+    {% endfor %}
+
+  </channel>
+</rss>

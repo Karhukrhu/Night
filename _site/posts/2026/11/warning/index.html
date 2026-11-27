@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to anight.blog | A Night Blog</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="anight.blog RSS Feed" href="/feed.xml">
+</head>
+<body>
+  <header>
+    <h1>A Night Blog</h1>
+    <nav id="main-nav">
+        <a href="/" class=" l1">Home</a>
+        <a href="/about/" class=" l2">About</a>
+        <a href="/archive/" class=" l3">Archive</a>
+        <a href="/tags/" class=" l4">Tags</a>
+        <a href="/links/" class=" l5">Links</a>
+        <a href="/contact/" class=" l6">Contact</a>
+        <a href="/feed.xml" target="new" class="l7"> <img src="/assets/rss.svg" alt="RSS" width="15" height="15" style="vertical-align: middle;"></a>
+    </nav>
+  </header>
+  
+  <main>
+    
+
+<div id="trigger-modal" class="modal-overlay">
+  <div class="modal-content">
+    <h3>Content Warning</h3>
+    <p>This post contains flashing images and mentions of spiders.</p>
+    <div class="modal-actions">
+      <button id="btn-back" class="modal-btn">Back</button>
+      <button id="btn-continue" class="modal-btn">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('trigger-modal');
+    
+    // Only run this if the modal actually exists on the page
+    if (modal) {
+      // 1. LOCK THE SCROLL immediately when the page loads
+      document.body.style.overflow = 'hidden'; 
+
+      const btnBack = document.getElementById('btn-back');
+      const btnContinue = document.getElementById('btn-continue');
+
+      // 2. Go back
+      btnBack.addEventListener('click', () => {
+        window.history.back();
+      });
+
+      // 3. Continue and UNLOCK the scroll
+      btnContinue.addEventListener('click', () => {
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // Restores normal scrolling
+      });
+    }
+  });
+</script>
+
+
+
+<article>
+  <header class="post-header">
+    <h2>Welcome to anight.blog</h2>
+    <p class="post-date">25.11.2026</p>
+  </header>
+
+  <div class="post-content">
+    <h3>Hello World!</h3>
+<p>Yee yee</p>
+
+  </div>
+
+  
+    <div class="post-tags">
+      <div class="tag-cloud">
+        
+          <a href="/tag/blog/" class="tag-item">blog</a>
+        
+          <a href="/tag/personal/" class="tag-item">personal</a>
+        
+      </div>
+    </div>
+  
+
+</article>
+
+<section class="comment-section">
+<h3>Comment this post</h3>
+ <form action="https://api.web3forms.com/submit" method="POST" class="comment-form">
+    <!-- Web3Forms Access Key -->
+    <input type="hidden" name="access_key" value="35d2ade5-daaf-4c4b-adf8-aa5c149083cf">
+    
+    <!-- Hidden fields to tell you which post this is for -->
+    <input type="hidden" name="subject" value="New Comment on Welcome to anight.blog">
+    <input type="hidden" name="from_name" value="anight.blog Comment Form">
+    <input type="hidden" name="post_slug" value="warning">
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="website">Website (Optional)</label>
+      <input type="url" id="website" name="website" placeholder="https://">
+    </div>
+
+
+    <div class="form-group">
+      <label for="message">Comment</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+    </div>
+
+    <!-- Honeypot to prevent spam bots -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+    <div class="form-group" style="margin-top: 20px;">
+      <label></label> 
+  
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <p style="margin: 0;">Your comment will appear after approval.</p>
+        <button type="submit">Submit</button>
+      </div>
+    </div>
+  </form>
+
+</section>
+
+<section class="comments-display">
+  <h3>Comments</h3>
+  
+  
+
+  
+    <p class="no-comments">No comments.</p>
+  
+</section>
+  </main>
+
+  <footer>
+    &copy; 2026 anight.blog
+  </footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+---
+layout: base.liquid
+pagination:
+  data: collections.categoryList
+  size: 1
+  alias: tag
+  filter:
+    - all
+    - posts
+    - tagList
+    - categoryList
+permalink: /tag/{{ tag }}/
+---
+
+<h2>Posts tagged "{{ tag }}"</h2>
+
+<ul class="archive-list">
+  <!-- Loop through ALL posts -->
+  {% for post in collections.all reversed %}
+    <!-- Only show the post if its categories array contains our current tag -->
+    {% if post.data.categories contains tag %}
+      <li>
+        <a href="{{ post.url }}">{{ post.data.title }}
+        <time datetime="{{ post.date }}">{{ post.date | date: "%d.%m.%Y" }}</time></a>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
+<p><a href="/tags/">← Back to all tags</a></p>

@@ -1,0 +1,20 @@
+---
+layout: base.liquid
+title: "Tags"
+---
+
+<h2>Tags</h2>
+
+<div class="tag-cloud">
+  <!-- 1. Create a new sorted variable -->
+  {% assign sortedCategories = collections.categoryList | sort %}
+
+  <!-- 2. Loop through the sorted variable instead of the raw collection -->
+  {% for category in sortedCategories %}
+    {% assign postCount = collections.all | where_exp: "post", "post.data.categories contains category" | size %}
+    
+    <a href="/tag/{{ category }}/" class="tag-item">
+      {{ category }} <span class="tag-count">({{ postCount }})</span>
+    </a>
+  {% endfor %}
+</div>
