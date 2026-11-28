@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+const fs = require('fs');
+const path = require('path');
 
 const API_KEY = process.env.NEKOWEB_API_KEY;
 const SITE = 'karhukarhu';
