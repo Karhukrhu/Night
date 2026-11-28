@@ -24,12 +24,21 @@ jobs:
           npm install
           npm run build
 
+      # --- NEW STEP: Wipe the old folder first ---
+      - name: Wipe old blog folder via API
+        run: |
+          # This deletes the entire /anight.blog folder so deleted files are gone.
+          # The '|| true' ensures it doesn't crash if the folder doesn't exist yet.
+          curl -s -X DELETE "https://nekoweb.org/api/v1/sites/karhukarhu/files?path=/anight.blog" \
+            -H "Authorization: Bearer ${{ secrets.NEKOWEB_API_KEY }}" || true
+
+      # --- DEPLOY STEP: Upload fresh files ---
       - name: Deploy to Nekoweb via API
-        uses: mp-pinheiro/nekoweb-deploy@main   
+        uses: mp-pinheiro/nekoweb-deploy@0.3.0
         with:
           API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
           BUILD_DIR: './_site'
-          DEPLOY_DIR: '/anight.blog'                 
-          CLEANUP: 'True'
-          DELAY: '2'
+          DEPLOY_DIR: '/anight.blog'   
+          CLEANUP: 'False'             # <-- CRITICAL: Turns off the buggy cleanup step!
+          DELAY: '2'                   
           NEKOWEB_PAGENAME: 'karhukarhu'
