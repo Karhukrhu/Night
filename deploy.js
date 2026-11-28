@@ -1,11 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 
-const API_KEY = process.env.NEKOWEB_API_KEY;   // raw key, no "Bearer"
-const API = 'https://nekoweb.org/api';          // official base URL
+const API_KEY = process.env.NEKOWEB_API_KEY;
+const API = 'https://nekoweb.org/api';
 const BUILD_DIR = './_site';
-const DEPLOY_PATH = '/anight.blog';             // change to '/anight' if you want the cleaner URL
-const DELAY = 500;                              // ms between calls (beats the 429 rate limit)
+const DEPLOY_PATH = '/anight.blog';
+const DELAY = 500;
 const PROTECTED = new Set(['elements.css', 'not_found.html', 'cursor.png', '_file_states']);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,7 +30,7 @@ async function req(method, url, { body, form } = {}) {
       await sleep(wait);
       continue;
     }
-    return res; // 400/401/403/404 -> caller decides
+    return res;
   }
   throw lastErr || new Error(`Request failed: ${method} ${url}`);
 }
@@ -41,7 +41,7 @@ async function ensureFolder(p) {
   });
   const txt = await res.text().catch(() => '');
   if (res.ok) return true;
-  if (res.status === 400 && txt.includes('already exists')) return false; // exists, fine
+  if (res.status === 400 && txt.includes('already exists')) return false;
   throw new Error(`create ${p} failed (${res.status}): ${txt}`);
 }
 
@@ -85,11 +85,11 @@ async function walkRemote(dir) {
 }
 
 function walkLocal(dir, base) {
-  const files = [], dirs = [];
+  const files = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, entry.name);
     const rel = path.posix.join(base, entry.name);
-    if (entry.isDirectory()) { dirs.push(rel); files.push(...walkLocal(abs, rel)); }
+    if (entry.isDirectory()) { files.push(...walkLocal(abs, rel)); }
     else files.push({ local: abs, server: rel });
   }
   return files;
@@ -98,19 +98,25 @@ function walkLocal(dir, base) {
 async function run() {
   if (!API_KEY) throw new Error('NEKOWEB_API_KEY is empty');
 
-  // 1. Build the expected set (parents first so folders exist before files go in them)
   const localFiles = walkLocal(BUILD_DIR, DEPLOY_PATH);
   const expectedFiles = new Set(localFiles.map((f) => f.server));
+  
+  // FIX: This now correctly adds ALL parent folders (like /posts, /posts/2026, etc.)
   const expectedDirs = new Set([DEPLOY_PATH]);
-  for (const f of localFiles) expectedDirs.add(path.posix.dirname(f.server));
+  for (const f of localFiles) {
+    let current = path.posix.dirname(f.server);
+    while (current !== DEPLOY_PATH && current !== '/' && current !== '.') {
+      expectedDirs.add(current);
+      current = path.posix.dirname(current);
+    }
+  }
+  
   const sortedDirs = [...expectedDirs].sort((a, b) => a.length - b.length);
 
   console.log(`📦 ${localFiles.length} files, ${sortedDirs.length} folders to deploy.`);
 
-  // 2. Create folders
   for (const d of sortedDirs) { await ensureFolder(d); await sleep(DELAY); }
 
-  // 3. Upload every file (binary-safe, so cursor.png won't crash)
   let uploaded = 0, failed = 0;
   for (const f of localFiles) {
     try { await uploadFile(f.local, f.server); uploaded++; }
@@ -119,10 +125,8 @@ async function run() {
   }
   console.log(`✅ Uploaded ${uploaded}, ❌ failed ${failed}.`);
 
-  // 4. If ANYTHING failed, abort BEFORE pruning so the site is never emptied
   if (failed > 0) throw new Error(`${failed} upload(s) failed — skipping prune to protect the site.`);
 
-  // 5. Prune stale remote files/dirs (this is what removes files you deleted locally)
   const remote = await walkRemote(DEPLOY_PATH);
   let pruned = 0;
   for (const r of remote) {
