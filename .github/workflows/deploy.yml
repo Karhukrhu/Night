@@ -1,30 +1,3 @@
-<<<<<<< HEAD
-      - name: Deploy to Nekoweb
-        env:
-          NEKOWEB_GIT_URL: ${{ secrets.NEKOWEB_GIT_URL }}
-          NEKOWEB_USERNAME: ${{ secrets.NEKOWEB_USERNAME }}
-          NEKOWEB_API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
-        run: |
-          # 1. Clone the Nekoweb repo using the API key as the password
-          git clone https://${{ secrets.NEKOWEB_USERNAME }}:${{ secrets.NEKOWEB_API_KEY }}@${{ secrets.NEKOWEB_GIT_URL }} nekoweb-site
-          cd nekoweb-site
-          
-          # 2. Create the anight folder if it doesn't exist
-          mkdir -p anight
-          
-          # 3. Clear out old blog files ONLY from the anight folder
-          rm -rf anight/*
-          
-          # 4. Copy the newly built site into the anight folder
-          cp -r ../_site/. anight/
-          
-          # 5. Commit and push back to Nekoweb
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add .
-          git commit -m "Automated deploy: Updated /anight/ blog" || echo "No changes to deploy"
-          git push
-=======
 name: Deploy Full Site to Nekoweb
 
 on:
@@ -49,11 +22,9 @@ jobs:
       - name: Install dependencies and build
         run: |
           npm install
-          # This tells Eleventy to use the /anight.blog/ prefix ONLY for the Nekoweb build
           PATH_PREFIX=/anight.blog/ npm run build
 
       - name: Deploy to Nekoweb via Custom Script
         env:
           NEKOWEB_API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
         run: node deploy.js
->>>>>>> 7d45dd9a17f6cc6b0f6bbd7a202aa4386629841b
