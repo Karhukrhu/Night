@@ -34,6 +34,6 @@ module.exports = function(eleventyConfig) {
     },
     markdownTemplateEngine: "liquid", 
     htmlTemplateEngine: "liquid",
-    pathPrefix: "/anight.blog/"
+    pathPrefix: process.env.PATH_PREFIX || "/"
   };
 };
