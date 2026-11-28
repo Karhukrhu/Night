@@ -1,4 +1,9 @@
 module.exports = function(eleventyConfig) {
+
+   // 1. Add this Cache Buster filter!
+  eleventyConfig.addFilter("cacheBust", (url) => {
+    return `${url}?v=${Date.now()}`;
+  });
   
   // 1. Tell Eleventy to copy CSS files directly to the output folder
   eleventyConfig.addPassthroughCopy("src/styles.css");
