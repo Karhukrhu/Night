@@ -286,7 +286,7 @@ nav a.active.l7 {
   font-size: 0; /* Reset inherited size */
 }
 
-.menu-links a {
+.menu-links a, .menu-links a:visited  {
   font-family: Pixel;
   font-size: 40px;
   color: #FFF;
@@ -299,7 +299,6 @@ nav a.active.l7 {
 
 .menu-links a:hover {
   color: #646464;
-  text-shadow: 0px 0px 10px #FFF;
 }
 
 /* --- HAMBURGER TO X ANIMATION --- */
