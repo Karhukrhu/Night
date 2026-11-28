@@ -1,7 +1,7 @@
 ---
 layout: post.liquid
 title: "Welcome to anight.blog"
-date: 2026-11-25
+date: 2026-11-28
 description: "Welcoming you to the newly started blog!"
 tags: posts
 categories: ["blog", "personal"] 

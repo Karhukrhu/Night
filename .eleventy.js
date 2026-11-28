@@ -33,6 +33,7 @@ module.exports = function(eleventyConfig) {
       output: "_site"
     },
     markdownTemplateEngine: "liquid", 
-    htmlTemplateEngine: "liquid"
+    htmlTemplateEngine: "liquid",
+    pathPrefix: "/anight.blog/"
   };
 };
