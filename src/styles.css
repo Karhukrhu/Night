@@ -224,15 +224,16 @@ nav a.active.l7 {
 
 
 /* --- HAMBURGER BUTTON --- */
+/* --- HAMBURGER BUTTON --- */
 .hamburger-btn {
-  display: none; /* Hidden on desktop by default */
+  display: none; 
   position: fixed;
   top: 20px;
-  right: 20px;
+  right: 20px; /* Make sure this is 'right', not 'left'! */
+  z-index: 10000; /* Massive number to stay on top of everything */
   background: none;
   border: none;
   cursor: pointer;
-  z-index: 1000;
   padding: 10px;
 }
 
@@ -250,21 +251,19 @@ nav a.active.l7 {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 1); /* Dark overlay */
-  z-index: 999;
+  width: 100%; /* Use 100% instead of 100vw to avoid horizontal scrollbars */
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95); 
+  z-index: 9999; /* Just below the button so the button stays clickable */
   
-  /* THE FADE MAGIC */
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s ease, visibility 0.5s ease;
   
-  /* Center the links */
   display: flex;
   justify-content: center;
   align-items: center;
-  pointer-events: none; /* Prevents clicking when invisible */
+  pointer-events: none; 
 }
 
 /* When the menu is active */
