@@ -22,7 +22,8 @@ jobs:
       - name: Install dependencies and build
         run: |
           npm install
-          npm run build
+          # This tells Eleventy to use the /anight.blog/ prefix ONLY for the Nekoweb build
+          PATH_PREFIX=/anight.blog/ npm run build
 
       - name: Deploy to Nekoweb via Custom Script
         env:
