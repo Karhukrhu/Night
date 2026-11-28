@@ -253,7 +253,7 @@ nav a.active.l7 {
   left: 0;
   width: 100%; /* Use 100% instead of 100vw to avoid horizontal scrollbars */
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.95); 
+  background-color: rgba(0, 0, 0, 1); 
   z-index: 9999; /* Just below the button so the button stays clickable */
   
   opacity: 0;
