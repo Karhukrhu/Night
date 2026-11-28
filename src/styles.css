@@ -714,6 +714,13 @@ a.tag-item:hover, a.tag-item:active {
   cursor: url("assets/cursor.png"), auto;
 }
 
+@media (max-width:1250px) {
+
+  .comment-form label {
+    width:125px;
+  }
+}
+
 @media (max-width:768px) {
 
   .comment-form label {
