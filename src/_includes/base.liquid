@@ -8,21 +8,9 @@
   <link rel="alternate" type="application/rss+xml" title="anight.blog RSS Feed" href="/feed.xml">
 </head>
 <body>
-  <header>
-    <h1>A Night Blog</h1>
-    <nav id="main-nav">
-        <a href="/" class="{% if page.url == '/' %}active{% endif %} l1">Home</a>
-        <a href="/about/" class="{% if page.url == '/about/' %}active{% endif %} l2">About</a>
-        <a href="/archive/" class="{% if page.url == '/archive/' %}active{% endif %} l3">Archive</a>
-        <a href="/tags/" class="{% if page.url == '/tags/' %}active{% endif %} l4">Tags</a>
-        <a href="/links/" class="{% if page.url == '/links/' %}active{% endif %} l5">Links</a>
-        <a href="/contact/" class="{% if page.url == '/contact/' %}active{% endif %} l6">Contact</a>
-        <a href="/feed.xml" target="new" class="l7"> <img src="/assets/rss.svg" alt="RSS" width="15" height="15" style="vertical-align: middle;"></a>
-    </nav>
-
 
       <!-- 1. THE HAMBURGER BUTTON -->
-  <button class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+  <button class="hamburger-btn" aria-label="Open menu">
     <span></span>
     <span></span>
     <span></span>
@@ -41,6 +29,20 @@
       <!-- Add your other links here -->
     </ul>
   </nav>
+
+
+  <header>
+    <h1>A Night Blog</h1>
+    <nav id="main-nav">
+        <a href="/" class="{% if page.url == '/' %}active{% endif %} l1">Home</a>
+        <a href="/about/" class="{% if page.url == '/about/' %}active{% endif %} l2">About</a>
+        <a href="/archive/" class="{% if page.url == '/archive/' %}active{% endif %} l3">Archive</a>
+        <a href="/tags/" class="{% if page.url == '/tags/' %}active{% endif %} l4">Tags</a>
+        <a href="/links/" class="{% if page.url == '/links/' %}active{% endif %} l5">Links</a>
+        <a href="/contact/" class="{% if page.url == '/contact/' %}active{% endif %} l6">Contact</a>
+        <a href="/feed.xml" target="new" class="l7"> <img src="/assets/rss.svg" alt="RSS" width="15" height="15" style="vertical-align: middle;"></a>
+    </nav>
+
 
 
   </header>
