@@ -1,40 +1,35 @@
-name: Deploy to Nekoweb
+name: Deploy Full Site to Nekoweb
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch: # Allows you to trigger it manually from the Actions tab
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout GitHub Repo
-        uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '18'
 
-      - name: Install and Build
+      - name: Install dependencies and build
         run: |
-          npm ci
+          npm install
           npm run build
 
-      - name: Deploy to Nekoweb
-        env:
-          NEKOWEB_GIT_URL: ${{ secrets.NEKOWEB_GIT_URL }}
-          NEKOWEB_USERNAME: ${{ secrets.NEKOWEB_USERNAME }}
-          NEKOWEB_API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
-        run: |
-          git clone https://${{ secrets.NEKOWEB_USERNAME }}:${{ secrets.NEKOWEB_API_KEY }}@${{ secrets.NEKOWEB_GIT_URL }} nekoweb-site
-          cd nekoweb-site
-          mkdir -p anight
-          rm -rf anight/*
-          cp -r ../_site/. anight/
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add .
-          git commit -m "Automated deploy: Updated /anight/ blog" || echo "No changes to deploy"
-          git push origin HEAD
+      - name: Deploy to Nekoweb via API
+        uses: mp-pinheiro/nekoweb-deploy@0.3.0
+        with:
+          API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
+          BUILD_DIR: './_site'             # <-- CRITICAL: Eleventy builds to _site, not public!
+          DEPLOY_DIR: '/anight.blog'            # <-- Puts it in karhukarhu.nekoweb.org/anight/
+          CLEANUP: 'True'                  # <-- Deletes old files in /anight/ before uploading new ones
+          DELAY: '2'                       # <-- 2 seconds per file to avoid Nekoweb's rate limits
+          NEKOWEB_PAGENAME: 'karhukarhu'
