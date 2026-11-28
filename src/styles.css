@@ -56,7 +56,8 @@ body {
   body {
     background-size: 
     100% 100%,              
-    min(70vw, 80vh) auto;  
+    min(90vw, 80vh) auto;  
+    background-position: center bottom;
   }
 }
 
@@ -96,9 +97,9 @@ header, main {
 
 @media (max-width:768px) {
   header, main {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.7);
     width:65vw;
-    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0px 20px 20px rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(2px);
   }
 }
