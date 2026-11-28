@@ -52,6 +52,16 @@ body {
   background-attachment: fixed;
 }
 
+@media (max-width:768px) {
+  body {
+    background-size: 
+    100% 100%,              
+    min(70vw, 80vh) auto;  
+  }
+}
+
+
+
 /* Keep html simple so it doesn't break the background */
 html {
   height: 100%;
@@ -82,6 +92,15 @@ header, main {
     max-width:1000px;
     width:50vw;
     margin:0 auto;
+}
+
+@media (max-width:768px) {
+  header, main {
+    background-color: rgba(0, 0, 0, 0.6);
+    width:65vw;
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(2px);
+  }
 }
 
 nav#main-nav {
@@ -417,6 +436,14 @@ strong {
 }
 .gray-box p {
   margin-bottom:0px;
+}
+
+
+@media (max-width:768px) {
+  .gray-box {
+  width:100%;
+
+  }
 }
 
 
