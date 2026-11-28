@@ -404,6 +404,19 @@ strong {
   margin-top:0px;
 }
 
+.gray-box li {
+  margin-bottom:0px;
+}
+
+.gray-box li a {
+  margin-bottom:0px;
+}
+
+.gray-box ul {
+  margin-bottom:0px;
+}
+
+
 .button-row {
   display: flex;
   align-items: center; 
