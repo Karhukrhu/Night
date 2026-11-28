@@ -1,3 +1,4 @@
+<<<<<<< HEAD
       - name: Deploy to Nekoweb
         env:
           NEKOWEB_GIT_URL: ${{ secrets.NEKOWEB_GIT_URL }}
@@ -23,3 +24,36 @@
           git add .
           git commit -m "Automated deploy: Updated /anight/ blog" || echo "No changes to deploy"
           git push
+=======
+name: Deploy Full Site to Nekoweb
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies and build
+        run: |
+          npm install
+          # This tells Eleventy to use the /anight.blog/ prefix ONLY for the Nekoweb build
+          PATH_PREFIX=/anight.blog/ npm run build
+
+      - name: Deploy to Nekoweb via Custom Script
+        env:
+          NEKOWEB_API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
+        run: node deploy.js
+>>>>>>> 7d45dd9a17f6cc6b0f6bbd7a202aa4386629841b
