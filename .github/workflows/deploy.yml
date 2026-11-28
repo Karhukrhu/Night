@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch: # Allows you to trigger it manually from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
@@ -25,11 +25,11 @@ jobs:
           npm run build
 
       - name: Deploy to Nekoweb via API
-        uses: mp-pinheiro/nekoweb-deploy@0.3.0
+        uses: mp-pinheiro/nekoweb-deploy@main   
         with:
           API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
-          BUILD_DIR: './_site'             # <-- CRITICAL: Eleventy builds to _site, not public!
-          DEPLOY_DIR: '/anight.blog'            # <-- Puts it in karhukarhu.nekoweb.org/anight/
-          CLEANUP: 'True'                  # <-- Deletes old files in /anight/ before uploading new ones
-          DELAY: '2'                       # <-- 2 seconds per file to avoid Nekoweb's rate limits
+          BUILD_DIR: './_site'
+          DEPLOY_DIR: '/anight.blog'                 
+          CLEANUP: 'True'
+          DELAY: '2'
           NEKOWEB_PAGENAME: 'karhukarhu'
