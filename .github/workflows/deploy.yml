@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies and build
         run: |
           npm install
-          PATH_PREFIX=/anight.blog/ npm run build
+          npm run build
 
       - name: Deploy to Nekoweb via Custom Script
         env:
