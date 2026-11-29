@@ -456,9 +456,16 @@ strong {
 .button-text {
   margin: 0;
   font-family: Pixel;
-  font-size: 17px;
+  font-size: 20px;
   color: #FFF;
   letter-spacing: 1px;
+}
+
+@media (max-width:768px) {
+  .button-text {
+  font-size: 17px;
+
+  }
 }
 
 /* 1. Clean up the list (removes the default bullet points) */
