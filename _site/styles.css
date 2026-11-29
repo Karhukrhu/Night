@@ -52,6 +52,17 @@ body {
   background-attachment: fixed;
 }
 
+@media (max-width:768px) {
+  body {
+    background-size: 
+    100% 100%,              
+    min(90vw, 80vh) auto;  
+    background-position: center bottom;
+  }
+}
+
+
+
 /* Keep html simple so it doesn't break the background */
 html {
   height: 100%;
@@ -82,6 +93,15 @@ header, main {
     max-width:1000px;
     width:50vw;
     margin:0 auto;
+}
+
+@media (max-width:768px) {
+  header, main {
+    background-color: rgba(0, 0, 0, 0.7);
+    width:65vw;
+    box-shadow: 0 0px 20px 20px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(2px);
+  }
 }
 
 nav#main-nav {
@@ -204,15 +224,16 @@ nav a.active.l7 {
 
 
 /* --- HAMBURGER BUTTON --- */
+/* --- HAMBURGER BUTTON --- */
 .hamburger-btn {
-  display: none; /* Hidden on desktop by default */
+  display: none; 
   position: fixed;
   top: 20px;
-  right: 20px;
+  right: 20px; /* Make sure this is 'right', not 'left'! */
+  z-index: 10000; /* Massive number to stay on top of everything */
   background: none;
   border: none;
   cursor: pointer;
-  z-index: 1000;
   padding: 10px;
 }
 
@@ -230,21 +251,19 @@ nav a.active.l7 {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 1); /* Dark overlay */
-  z-index: 999;
+  width: 100%; /* Use 100% instead of 100vw to avoid horizontal scrollbars */
+  height: 100%;
+  background-color: rgba(0, 0, 0, 1); 
+  z-index: 9999; /* Just below the button so the button stays clickable */
   
-  /* THE FADE MAGIC */
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.5s ease, visibility 0.5s ease;
   
-  /* Center the links */
   display: flex;
   justify-content: center;
   align-items: center;
-  pointer-events: none; /* Prevents clicking when invisible */
+  pointer-events: none; 
 }
 
 /* When the menu is active */
@@ -267,7 +286,7 @@ nav a.active.l7 {
   font-size: 0; /* Reset inherited size */
 }
 
-.menu-links a {
+.menu-links a, .menu-links a:visited  {
   font-family: Pixel;
   font-size: 40px;
   color: #FFF;
@@ -280,7 +299,6 @@ nav a.active.l7 {
 
 .menu-links a:hover {
   color: #646464;
-  text-shadow: 0px 0px 10px #FFF;
 }
 
 /* --- HAMBURGER TO X ANIMATION --- */
@@ -381,7 +399,7 @@ ul, ol {
 li {
   letter-spacing: 1px;
   font-family: Pixel;
-  font-size: 17px;
+  font-size: 20px;
   list-style-type: none;
   margin-left:0px;
   margin-bottom: 10px;
@@ -404,6 +422,30 @@ strong {
   margin-top:0px;
 }
 
+.gray-box li {
+  margin-bottom:0px;
+}
+
+.gray-box li a {
+  margin-bottom:0px;
+}
+
+.gray-box ul {
+  margin-bottom:0px;
+}
+.gray-box p {
+  margin-bottom:0px;
+}
+
+
+@media (max-width:768px) {
+  .gray-box {
+  width:100%;
+
+  }
+}
+
+
 .button-row {
   display: flex;
   align-items: center; 
@@ -414,9 +456,16 @@ strong {
 .button-text {
   margin: 0;
   font-family: Pixel;
-  font-size: 17px;
+  font-size: 20px;
   color: #FFF;
   letter-spacing: 1px;
+}
+
+@media (max-width:768px) {
+  .button-text {
+  font-size: 17px;
+
+  }
 }
 
 /* 1. Clean up the list (removes the default bullet points) */
@@ -672,6 +721,13 @@ a.tag-item:hover, a.tag-item:active {
   cursor: url("assets/cursor.png"), auto;
 }
 
+@media (max-width:1250px) {
+
+  .comment-form label {
+    width:125px;
+  }
+}
+
 @media (max-width:768px) {
 
   .comment-form label {
@@ -909,6 +965,155 @@ button:hover {
   color: #646464;
 }
 
+
+
+.marquee-box {
+  width: 300px;
+  overflow: hidden;          /* hides the text outside the box */
+  background-color: transparent;
+  padding: 6px 0;
+  margin:0 auto;       
+  box-sizing: border-box;
+}
+
+/* The text itself, which slides */
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;      
+  padding-left: 100%; 
+  font-family: Pixel;
+  font-size: 18px;
+  color: #FFF;
+  letter-spacing: 1px;
+  animation: marquee-scroll 12s linear infinite;
+}
+
+/* The actual scrolling motion */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Nice touch: pause the scroll when you hover over it */
+.marquee-box:hover .marquee-text {
+  animation-play-state: paused;
+}
+
+.retro-player {
+  text-align: center;
+margin-top: 70px;
+}
+
+.retro-player p{
+margin-bottom: 0px;
+color:#969696;
+}
+
+/* The row holding all controls */
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* Space between the buttons and slider */
+  flex-wrap: wrap; /* Allows it to stack neatly on tiny mobile screens */
+}
+
+/* The main square buttons (Play, Stop) */
+.player-btn {
+  background-color: #000;
+  color: #FFF;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  padding:0px;
+  justify-content: center;
+  align-items: center;
+  cursor: url("assets/cursor.png"), auto;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Make the Mute button slightly smaller */
+.small-btn {
+  width: 30px;
+  height: 30px;
+}
+
+/* SVG Icons inside buttons */
+.player-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor; /* Inherits the white text color */
+}
+
+.small-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Hover effects */
+.player-btn:hover {
+  background-color: #222;
+  color: #e8e8e8;
+  border-color: #FFF;
+}
+
+.player-btn:active {
+  background-color: #444;
+}
+
+
+.volume-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 0px;
+}
+
+/* Smaller button for the mute toggle */
+.small-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.small-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The custom retro slider track */
+#volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px;
+  height: 6px;
+  background: #222;
+  outline: none;
+  cursor: url("assets/cursor.png"), auto;
+  border-radius: 0;
+  margin: 0;
+}
+
+#volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #FFF;
+  cursor: url("assets/cursor.png"), auto;
+  border-radius: 0;
+  border: none;
+}
+
+#volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #FFF;
+  cursor: url("assets/cursor.png"), auto;
+  border: none;
+  border-radius: 0;
+}
 
 footer {
     width:100%;

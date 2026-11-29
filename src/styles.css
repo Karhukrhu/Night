@@ -966,6 +966,155 @@ button:hover {
 }
 
 
+
+.marquee-box {
+  width: 300px;
+  overflow: hidden;          /* hides the text outside the box */
+  background-color: transparent;
+  padding: 6px 0;
+  margin:0 auto;       
+  box-sizing: border-box;
+}
+
+/* The text itself, which slides */
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;      
+  padding-left: 100%; 
+  font-family: Pixel;
+  font-size: 18px;
+  color: #FFF;
+  letter-spacing: 1px;
+  animation: marquee-scroll 12s linear infinite;
+}
+
+/* The actual scrolling motion */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Nice touch: pause the scroll when you hover over it */
+.marquee-box:hover .marquee-text {
+  animation-play-state: paused;
+}
+
+.retro-player {
+  text-align: center;
+margin-top: 70px;
+}
+
+.retro-player p{
+margin-bottom: 0px;
+color:#969696;
+}
+
+/* The row holding all controls */
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* Space between the buttons and slider */
+  flex-wrap: wrap; /* Allows it to stack neatly on tiny mobile screens */
+}
+
+/* The main square buttons (Play, Stop) */
+.player-btn {
+  background-color: #000;
+  color: #FFF;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  padding:0px;
+  justify-content: center;
+  align-items: center;
+  cursor: url("assets/cursor.png"), auto;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Make the Mute button slightly smaller */
+.small-btn {
+  width: 30px;
+  height: 30px;
+}
+
+/* SVG Icons inside buttons */
+.player-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor; /* Inherits the white text color */
+}
+
+.small-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Hover effects */
+.player-btn:hover {
+  background-color: #222;
+  color: #e8e8e8;
+  border-color: #FFF;
+}
+
+.player-btn:active {
+  background-color: #444;
+}
+
+
+.volume-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 0px;
+}
+
+/* Smaller button for the mute toggle */
+.small-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.small-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The custom retro slider track */
+#volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px;
+  height: 6px;
+  background: #222;
+  outline: none;
+  cursor: url("assets/cursor.png"), auto;
+  border-radius: 0;
+  margin: 0;
+}
+
+#volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #FFF;
+  cursor: url("assets/cursor.png"), auto;
+  border-radius: 0;
+  border: none;
+}
+
+#volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #FFF;
+  cursor: url("assets/cursor.png"), auto;
+  border: none;
+  border-radius: 0;
+}
+
 footer {
     width:100%;
     height: 50px;
