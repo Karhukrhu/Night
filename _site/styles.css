@@ -1155,6 +1155,7 @@ footer {
   .footer-follow iframe {
     display: inline-block;
     vertical-align: middle;
+    width: 125px !important;
   }
 }
 
