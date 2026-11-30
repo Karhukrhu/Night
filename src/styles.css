@@ -982,7 +982,7 @@ button:hover {
   white-space: nowrap;      
   padding-left: 100%; 
   font-family: Pixel;
-  font-size: 18px;
+  font-size: 12px;
   color: #FFF;
   letter-spacing: 1px;
   animation: marquee-scroll 12s linear infinite;
