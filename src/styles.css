@@ -1139,15 +1139,22 @@ footer {
 
 @media (max-width: 768px) {
   footer {
-    height: auto; 
-    flex-direction: column; 
+    height: auto;
+    flex-direction: column;
     padding: 15px 0;
   }
 
   .footer-follow {
-    position: static; 
-    right: auto; 
-    margin-top: 10px; 
+    position: static;
+    right: auto;
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;   /* <-- the fix */
+  }
+
+  .footer-follow iframe {
+    display: inline-block;
+    vertical-align: middle;
   }
 }
 
