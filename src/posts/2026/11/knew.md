@@ -1,7 +1,7 @@
 ---
 layout: post.liquid
 title: "If You Knew Me You Wouldn’t Like Me "
-date: 2026-11-28
+date: 2026-11-30
 description: "Self-hatred and pity party. Nothing positive here, just whimpering myself."
 tags: posts
 categories: ["personal"] 
