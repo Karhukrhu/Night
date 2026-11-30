@@ -1132,6 +1132,13 @@ footer {
   box-sizing: border-box; /* Ensures padding doesn't break the 100% width */
 }
 
+@media (max-width:768px) {
+
+  .footer {
+    display:block;
+  }
+}
+
 /* The new class for the follow button */
 .footer-follow {
   position: absolute;
