@@ -27,28 +27,25 @@ body {
   min-height: 100vh;
   cursor: url("assets/cursor.png"), auto;
 
-  /* 2. THE FIX: Use rgba(0,0,0,0) for the center! */
-  /* 0% opacity in the middle, fading to solid black at the edges */
   background: 
     radial-gradient(circle at center, rgba(0,0,0,0) 30%, #000 90%), 
     url('/assets/d-house.png');
 
-  /* 3. SIZING */
+
   background-size: 
     100% 100%,              
     min(30vw, 80vh) auto;   
 
-  /* 4. POSITIONING */
+
   background-position: 
     center,          
     left bottom;     
 
-  /* 5. REPEATING */
+
   background-repeat: 
     no-repeat, 
     no-repeat;
-    
-  /* 6. FIXING */
+
   background-attachment: fixed;
 }
 
@@ -62,11 +59,9 @@ body {
 }
 
 
-
-/* Keep html simple so it doesn't break the background */
 html {
   height: 100%;
-  background-color: #000; /* Fallback color */
+  background-color: #000; 
 }
 
 ::selection {
@@ -223,14 +218,12 @@ nav a.active.l7 {
 }
 
 
-/* --- HAMBURGER BUTTON --- */
-/* --- HAMBURGER BUTTON --- */
 .hamburger-btn {
   display: none; 
   position: fixed;
   top: 20px;
-  right: 20px; /* Make sure this is 'right', not 'left'! */
-  z-index: 10000; /* Massive number to stay on top of everything */
+  right: 20px; 
+  z-index: 10000; 
   background: none;
   border: none;
   cursor: pointer;
@@ -246,15 +239,14 @@ nav a.active.l7 {
   transition: all 0.3s ease;
 }
 
-/* --- FULLSCREEN MENU --- */
 .fullscreen-menu {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%; /* Use 100% instead of 100vw to avoid horizontal scrollbars */
+  width: 100%;
   height: 100%;
   background-color: rgba(0, 0, 0, 1); 
-  z-index: 9999; /* Just below the button so the button stays clickable */
+  z-index: 9999; 
   
   opacity: 0;
   visibility: hidden;
@@ -266,11 +258,11 @@ nav a.active.l7 {
   pointer-events: none; 
 }
 
-/* When the menu is active */
+
 .fullscreen-menu.active {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto; /* Re-enables clicking */
+  pointer-events: auto; 
 }
 
 /* Menu Links Styling */
@@ -283,7 +275,7 @@ nav a.active.l7 {
 
 .menu-links li {
   margin: 20px 0;
-  font-size: 0; /* Reset inherited size */
+  font-size: 0; 
 }
 
 .menu-links a, .menu-links a:visited  {
@@ -294,7 +286,7 @@ nav a.active.l7 {
   text-transform: uppercase;
   letter-spacing: 2px;
   transition: color 0.2s, text-shadow 0.2s;
-  background: none !important; /* Overrides your global link hover background */
+  background: none !important; 
 }
 
 .menu-links a:hover {
@@ -318,7 +310,6 @@ nav a.active.l7 {
     display: block;
   }
   
-  /* Hide your regular desktop nav on mobile if you have one */
   nav#main-nav {
     display: none; 
   }
@@ -449,10 +440,10 @@ strong {
 .button-row {
   display: flex;
   align-items: center; 
-  gap: 5px; /* Adds perfect spacing between the text and the image */
+  gap: 5px; 
 }
 
-/* Optional: Make sure the text doesn't have weird default margins */
+
 .button-text {
   margin: 0;
   font-family: Pixel;
@@ -468,7 +459,6 @@ strong {
   }
 }
 
-/* 1. Clean up the list (removes the default bullet points) */
 .post-list, .archive-list {
   list-style: none;
   padding: 0;
@@ -476,15 +466,15 @@ strong {
 
 .post-list li {
   display: flex;
-  align-items: baseline; /* Aligns the number with the text baseline */
+  align-items: baseline; 
 }
 
-/* 2. Make the LINK a flex container (Delete the old .archive-list li block!) */
+
 .post-list li a, .archive-list li a {
   display: flex;
-  justify-content: space-between; /* Pushes title left, date right */
-  align-items: baseline;          /* Keeps text aligned at the bottom */
-  flex: 1;                   /* Forces the link to stretch full width */
+  justify-content: space-between; 
+  align-items: baseline;         
+  flex: 1;                   
   margin-bottom: 0.5rem;
   font-family: Pixel;
   font-size: 20px;
@@ -523,7 +513,7 @@ strong {
   background-color: #e8e8e8;
 }
 
-/* 3. Style the date */
+
 .post-list time, .archive-list time {
   color: #3d3d3d;
   font-size: 20px;
@@ -535,8 +525,8 @@ strong {
 }
 
 .post-number {
-  color: #979797; /* Matches your date color */
-  margin-right: 10px; /* Adds a little breathing room before the title */
+  color: #979797; 
+  margin-right: 10px; 
   flex-shrink: 0; 
   font-family: Pixel;
   font-weight: 600;
@@ -547,7 +537,7 @@ strong {
 .post-header {
   display: flex;
   align-items: baseline; 
-  justify-content: space-between; /* THIS IS THE MAGIC LINE */
+  justify-content: space-between; 
   margin-bottom: 1.5rem; 
 }
 
@@ -606,7 +596,7 @@ strong {
 .comment-section, 
 .comments-display {
   clear: both; 
-  width: 100%; /* Ensures they take up the full width of the page */
+  width: 100%;
 }
 
 .post-tags {
@@ -683,7 +673,7 @@ a.tag-item:hover, a.tag-item:active {
 }
 
 
-/* Comment Section Base */
+
 .comment-section, .comments-display {
   margin-top: 0px;
   padding-top: 2rem;
@@ -691,9 +681,6 @@ a.tag-item:hover, a.tag-item:active {
 }
 
 
-
-/* The Form */
-/* 1. The Form Row */
 
 .comment-form  {
   margin-top: 50px; 
@@ -706,16 +693,15 @@ a.tag-item:hover, a.tag-item:active {
   align-items: center;    
 }
 
-/* 2. The Label */
 .comment-form label {
     font-size:30px;
   text-transform: uppercase;
   font-family: Pixel;
   margin-bottom: 0;
-  margin-bottom: 0;         /* Remove bottom margin since it's side-by-side */
-  margin-right: 15px;       /* Adds breathing room between label and input */
+  margin-bottom: 0;         
+  margin-right: 15px;      
   color: #fff;
-  width: 300px;             /* CRITICAL: Fixed width keeps all inputs perfectly aligned */
+  width: 300px;             
   flex-shrink: 0; 
   text-align: right;
   cursor: url("assets/cursor.png"), auto;
@@ -781,26 +767,26 @@ button:hover {
     margin-top: 20px;
     padding-top:0rem;
   }
-  /* 1. Hide the labels completely */
+
   .comment-form label {
     display: none;
   }
 
-  /* 2. Stack the form groups vertically */
+
   .comment-form .form-group {
     flex-direction: column;
-    align-items: stretch; /* Makes inputs take full width */
+    align-items: stretch; 
     margin-bottom: 1.5rem;
   }
 
-  /* 3. Make inputs take up 100% of the screen width */
+
   .comment-form input, 
   .comment-form textarea {
     width: 100%;
-    box-sizing: border-box; /* Crucial: prevents padding from breaking the width */
+    box-sizing: border-box; 
   }
 
-  /* 4. Fix the textarea alignment */
+
   .comment-form .form-group:has(textarea) {
     align-items: stretch;
   }
@@ -811,7 +797,8 @@ button:hover {
 
 
 
-/* Comment Cards */
+
+
 .comment-card {
   background-color: #111;
   padding: 30px;
@@ -833,7 +820,7 @@ button:hover {
 /* Replies */
 .replies-container {
   margin-top: 1rem;
-  margin-left: 2rem; /* Indent replies */
+  margin-left: 2rem; 
   border-left: 4px solid #333;
   padding-left: 1rem;
 }
@@ -845,7 +832,6 @@ button:hover {
 }
 
 
-/* The dark background that covers the whole screen */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -857,10 +843,10 @@ button:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 9999; /* Ensures it sits on top of everything */
+  z-index: 9999; 
 }
 
-/* The white box in the middle */
+
 .modal-content {
   background-color: #FFF;
   color: #000;
@@ -890,14 +876,14 @@ button:hover {
   letter-spacing: 1px;
 }
 
-/* Button container */
+
 .modal-actions {
   display: flex;
   justify-content: center;
   gap: 1rem;
 }
 
-/* The buttons */
+
 .modal-btn {
   background-color: #000;
   color: #FFF;
@@ -914,7 +900,7 @@ button:hover {
 }
 
 
-/* Post Navigation Container */
+
 .post-navigation {
   display: flex;
   justify-content: space-between;
@@ -929,17 +915,17 @@ button:hover {
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  max-width: 45%; /* Prevents them from overlapping in the middle */
+  max-width: 45%; 
   padding: 5px;
 }
 
-/* Align the "Next" link to the right side */
+
 .next-link {
   align-items: flex-end;
   text-align: right;
 }
 
-/* The "Previous/Next" Label */
+
 .nav-label {
   font-size: 14px;
   color: #666;
@@ -948,19 +934,19 @@ button:hover {
   letter-spacing: 1px;
 }
 
-/* The Post Title */
+
 .nav-title {
   font-size: 20px;
   color: #FFF;
   line-height: 1.2;
 }
 
-/* Empty spacer to keep flexbox balanced */
+
 .nav-spacer {
   width: 45%; 
 }
 
-/* Hover Effects (Matches your global link styles) */
+
 .nav-link:hover .nav-title {
   color: #646464;
 }
@@ -969,14 +955,14 @@ button:hover {
 
 .marquee-box {
   width: 300px;
-  overflow: hidden;          /* hides the text outside the box */
+  overflow: hidden;      
   background-color: transparent;
   padding: 6px 0;
   margin:0 auto;       
   box-sizing: border-box;
 }
 
-/* The text itself, which slides */
+
 .marquee-text {
   display: inline-block;
   white-space: nowrap;      
@@ -988,13 +974,13 @@ button:hover {
   animation: marquee-scroll 12s linear infinite;
 }
 
-/* The actual scrolling motion */
+
 @keyframes marquee-scroll {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-100%); }
 }
 
-/* Nice touch: pause the scroll when you hover over it */
+
 .marquee-box:hover .marquee-text {
   animation-play-state: paused;
 }
@@ -1009,16 +995,16 @@ margin-bottom: 0px;
 color:#969696;
 }
 
-/* The row holding all controls */
+
 .player-controls {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px; /* Space between the buttons and slider */
-  flex-wrap: wrap; /* Allows it to stack neatly on tiny mobile screens */
+  gap: 15px; 
+  flex-wrap: wrap; 
 }
 
-/* The main square buttons (Play, Stop) */
+
 .player-btn {
   background-color: #000;
   color: #FFF;
@@ -1032,17 +1018,17 @@ color:#969696;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-/* Make the Mute button slightly smaller */
+
 .small-btn {
   width: 30px;
   height: 30px;
 }
 
-/* SVG Icons inside buttons */
+
 .player-btn svg {
   width: 20px;
   height: 20px;
-  fill: currentColor; /* Inherits the white text color */
+  fill: currentColor; 
 }
 
 .small-btn svg {
@@ -1050,7 +1036,6 @@ color:#969696;
   height: 16px;
 }
 
-/* Hover effects */
 .player-btn:hover {
   background-color: #222;
   color: #e8e8e8;
@@ -1070,7 +1055,6 @@ color:#969696;
   margin-top: 0px;
 }
 
-/* Smaller button for the mute toggle */
 .small-btn {
   width: 30px;
   height: 30px;
@@ -1082,7 +1066,6 @@ color:#969696;
   height: 16px;
 }
 
-/* The custom retro slider track */
 #volume-slider {
   -webkit-appearance: none;
   appearance: none;
