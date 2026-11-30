@@ -1135,34 +1135,15 @@ footer {
 /* The new class for the follow button */
 .footer-follow {
   position: absolute;
-  right: 10%; /* 3. Places it between the middle and the right border */
+  right: 10%; 
 }
 
-.follow {
-  background-color: #000 !important;
-  color: #FFF !important;
-  border: 1px solid #444 !important;
-  font-family: Pixel !important;
-  font-size: 16px !important;
-  letter-spacing: 1px !important;
-  text-decoration: none !important;
-  cursor: url("assets/cursor.png"), auto !important;
-  transition: background-color 0.2s, border-color 0.2s !important;
-  padding: 5px 10px !important;
+@media (max-width:768px) {
+
+  .footer-follow {
+    display:block;
+  }
 }
 
-.follow:hover {
-  background-color: #222 !important;
-  border-color: #FFF !important;
-  color: #e8e8e8 !important;
-}
 
-/* The button when the visitor IS already following you */
-.following {
-  background-color: #222 !important;
-  color: #e8e8e8 !important;
-  border: 1px solid #FFF !important;
-  font-family: Pixel !important;
-  cursor: url("assets/cursor.png"), auto !important;
-}
 
