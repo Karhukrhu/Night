@@ -1132,26 +1132,24 @@ footer {
   box-sizing: border-box; /* Ensures padding doesn't break the 100% width */
 }
 
-@media (max-width:768px) {
-
-  .footer-copyright {
-    display:block;
-  }
-}
-
 /* The new class for the follow button */
 .footer-follow {
   position: absolute;
   right: 10%; 
 }
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
+  footer {
+    height: auto; /* Let the footer expand to fit both lines */
+    flex-direction: column; /* Stack the text and button vertically */
+    padding: 15px 0; /* Add some top/bottom breathing room */
+  }
 
   .footer-follow {
-    position:relative;
-    display:block;
+    position: static; /* Turn off the absolute positioning */
+    right: auto; /* Remove the right offset */
+    margin-top: 10px; /* Push the button down slightly from the text */
   }
 }
-
 
 
