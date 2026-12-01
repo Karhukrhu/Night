@@ -106,8 +106,9 @@ layout: base.liquid
 
 
 <section class="comment-section">
-<h3>Comment this post</h3>
- <form action="https://api.web3forms.com/submit" method="POST" class="comment-form">
+  <h3>Comment this post</h3>
+  
+  <form id="comment-form" action="https://api.web3forms.com/submit" method="POST" class="comment-form">
     <!-- Web3Forms Access Key -->
     <input type="hidden" name="access_key" value="35d2ade5-daaf-4c4b-adf8-aa5c149083cf">
     
@@ -126,7 +127,6 @@ layout: base.liquid
       <input type="url" id="website" name="website" placeholder="Website (Optional)">
     </div>
 
-
     <div class="form-group">
       <label for="message">Comment</label>
       <textarea id="message" name="message" rows="4" placeholder="Your comment" required></textarea>
@@ -137,14 +137,17 @@ layout: base.liquid
 
     <div class="form-group" style="margin-top: 20px;">
       <label></label> 
-  
       <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap:5px;">
         <p style="margin: 0;">Your comment will appear after approval.</p>
         <button type="submit">Submit</button>
       </div>
     </div>
-  </form>
 
+    <!-- Success Message (Hidden by default) -->
+    <div id="success-message" style="display: none; margin-top: 20px; text-align: center; color: #FFF; font-family: Pixel; font-size: 20px;">
+      <p>Thank you! Your comment has been submitted and will appear after approval.</p>
+    </div>
+  </form>
 </section>
 
 <section class="comments-display">
@@ -181,3 +184,51 @@ layout: base.liquid
     <p class="no-comments">No comments.</p>
   {% endif %}
 </section>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('comment-form');
+    
+    if (form) {
+      form.addEventListener('submit', async function(event) {
+        // 1. STOP THE REDIRECT
+        event.preventDefault(); 
+        
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const successMsg = document.getElementById('success-message');
+
+        // Change button text while loading
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        const formData = new FormData(form);
+
+        try {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            // 2. Hide all form inputs
+            form.querySelectorAll('.form-group').forEach(el => el.style.display = 'none');
+            // 3. Show the success message
+            successMsg.style.display = 'block';
+          } else {
+            alert('Something went wrong. Please try again.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit';
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          alert('Something went wrong. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+        }
+      });
+    }
+  });
+</script>
