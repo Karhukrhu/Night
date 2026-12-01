@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>If You Knew Me You Wouldn’t Like Me  | A Night Blog</title>
+  <link rel="icon" type="image/x-icon" href="assets/favico.png">
+  <link rel="stylesheet" href="/styles.css?v=1796096436164">
+  <link rel="alternate" type="application/rss+xml" title="anight.blog RSS Feed" href="/feed.xml">
+</head>
+<body>
+
+     
+  <button class="hamburger-btn" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+
+  <nav class="fullscreen-menu">
+    <ul class="menu-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/archive/">Archive</a></li>
+      <li><a href="/tags/">Tags</a></li>
+      <li><a href="/links/">Links</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      
+    
+    </ul>
+  </nav>
+
+
+  <header>
+    <h1>A Night Blog</h1>
+    <nav id="main-nav">
+        <a href="/" class=" l1">Home</a>
+        <a href="/about/" class=" l2">About</a>
+        <a href="/archive/" class=" l3">Archive</a>
+        <a href="/tags/" class=" l4">Tags</a>
+        <a href="/links/" class=" l5">Links</a>
+        <a href="/contact/" class=" l6">Contact</a>
+        <a href="/feed.xml" target="new" class="l7"> <img src="/assets/rss.svg" alt="RSS" width="15" height="15" style="vertical-align: middle;"></a>
+    </nav>
+
+
+    
+<div class="retro-player">
+  <p>Play for doomer vibes</p>
+  <audio id="my-audio" src="/assets/song.mp3"></audio>
+  
+  <div class="marquee-box">
+    <div class="marquee-text">Всё в порядке, всё пройдёт — Несогласие</div>
+  </div>
+
+  <div class="player-controls">
+    
+ 
+    <button id="btn-play" class="player-btn" aria-label="Play">
+      <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" style="display: none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+
+  
+    <button id="btn-stop" class="player-btn" aria-label="Stop">
+      <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+    </button>
+
+   
+    <button id="btn-mute" class="player-btn small-btn" aria-label="Mute">
+      <svg id="icon-vol-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      <svg id="icon-vol-off" viewBox="0 0 24 24" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+    </button>
+
+   
+    <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1" aria-label="Volume">
+
+  </div>
+</div>
+
+  
+
+
+  </header>
+  
+  <main>
+    
+
+<div id="trigger-modal" class="modal-overlay">
+  <div class="modal-content">
+    <h3>Content Warning</h3>
+    <p>The post contains swearing</p>
+    <div class="modal-actions">
+      <button id="btn-back" class="modal-btn">Back</button>
+      <button id="btn-continue" class="modal-btn">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('trigger-modal');
+    
+    // Only run this if the modal actually exists on the page
+    if (modal) {
+      // 1. LOCK THE SCROLL immediately when the page loads
+      document.body.style.overflow = 'hidden'; 
+
+      const btnBack = document.getElementById('btn-back');
+      const btnContinue = document.getElementById('btn-continue');
+
+      // 2. Go back
+      btnBack.addEventListener('click', () => {
+        window.history.back();
+      });
+
+      // 3. Continue and UNLOCK the scroll
+      btnContinue.addEventListener('click', () => {
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // Restores normal scrolling
+      });
+    }
+  });
+</script>
+
+
+
+<article>
+  <header class="post-header">
+    <h2>If You Knew Me You Wouldn’t Like Me </h2>
+    <p class="post-date">30.11.2026</p>
+  </header>
+
+  <div class="post-content">
+    <p>Yeah, I'm a bastard. I'm a lazy ass motherfucker. I don't have patience. I've always hated myself for who I am. Basically I'm in this world to squander its resources while others struggle just to survive. I'm never content, I want more and more materia. Most of all, I want to be cool.</p>
+<p>There's nothing cool in me though. On top of being a greedy asshole, I make other people suffer from my inability to decide things. I make them wait and wait. I make other people make decisions for me and then I complain about the consequences. I'm so full of myself that I don't care about others, I judge them for the very same things I do.</p>
+<p>I'm rude and inconsiderate. Everything revolves around me. I need so much attention I become anxious of all the attention given to me. It's like instant. When someone mentions me, I automatically think it's in a negative light. I speak bad about other people behind their backs, I spread rumours and enjoy them.</p>
+<p>I hope to be the best version of myself but it is impossible to achieve. Instead I live my life like a king of the world not thinking much about climate change or human rights for example. What I do care about is economic equality because I have a vested interest as I have very low income. Again, only thinking about myself here.</p>
+<p>I hope you never meet me in person, it's for your own good. I hope no one stumbles upon me and that you will never find the truth about me. You have to love yourself before loving anyone else. I hate myself so no loving from here. Stay away.</p>
+
+  </div>
+
+  
+    <div class="post-tags">
+      <div class="tag-cloud">
+        
+          <a href="/tag/personal/" class="tag-item">personal</a>
+        
+      </div>
+    </div>
+  
+
+</article>
+
+
+
+<!-- POST NAVIGATION LOGIC -->
+
+
+  
+
+  
+    
+    
+    
+    
+      
+    
+    
+    
+  
+
+
+<!-- POST NAVIGATION HTML -->
+<div class="post-navigation">
+  
+    <a href="/posts/2026/11/first-post/" class="nav-link prev-link">
+      <span class="nav-label">← Previous Post</span>
+      <span class="nav-title">Welcome to anight.blog</span>
+    </a>
+  
+
+  
+</div>
+
+
+
+
+<section class="comment-section">
+<h3>Comment this post</h3>
+ <form action="https://api.web3forms.com/submit" method="POST" class="comment-form">
+    <!-- Web3Forms Access Key -->
+    <input type="hidden" name="access_key" value="35d2ade5-daaf-4c4b-adf8-aa5c149083cf">
+    
+    <!-- Hidden fields to tell you which post this is for -->
+    <input type="hidden" name="subject" value="New Comment on If You Knew Me You Wouldn’t Like Me ">
+    <input type="hidden" name="from_name" value="anight.blog Comment Form">
+    <input type="hidden" name="post_slug" value="knew">
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="website">Website (Optional)</label>
+      <input type="url" id="website" name="website" placeholder="Website (Optional)">
+    </div>
+
+
+    <div class="form-group">
+      <label for="message">Comment</label>
+      <textarea id="message" name="message" rows="4" placeholder="Your comment" required></textarea>
+    </div>
+
+    <!-- Honeypot to prevent spam bots -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+    <div class="form-group" style="margin-top: 20px;">
+      <label></label> 
+  
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap:5px;">
+        <p style="margin: 0;">Your comment will appear after approval.</p>
+        <button type="submit">Submit</button>
+      </div>
+    </div>
+  </form>
+
+</section>
+
+<section class="comments-display">
+  <h3>Comments</h3>
+  
+  
+
+  
+    <p class="no-comments">No comments.</p>
+  
+</section>
+  </main>
+
+  <footer>
+    <div class="footer-copyright">&copy; 2026 anight.blog</div>
+    <div class="footer-follow"><!--# follow --></div>
+  </footer>
+
+
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.querySelector('.hamburger-btn');
+    const menu = document.querySelector('.fullscreen-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+      
+      // 1. LOCK OR UNLOCK THE SCROLL
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+
+      // Accessibility updates
+      hamburger.setAttribute('aria-expanded', isOpen);
+      hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('.menu-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('active');
+        hamburger.classList.remove('active');
+        
+        // 2. UNLOCK THE SCROLL WHEN CLOSED
+        document.body.style.overflow = '';
+
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const audio = document.getElementById('my-audio');
+    const btnPlay = document.getElementById('btn-play');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const btnStop = document.getElementById('btn-stop');
+    
+    const slider = document.getElementById('volume-slider');
+    const btnMute = document.getElementById('btn-mute');
+    const iconVolOn = document.getElementById('icon-vol-on');
+    const iconVolOff = document.getElementById('icon-vol-off');
+    let lastVolume = 1;
+
+    // Play / Pause
+    btnPlay.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        iconPlay.style.display = 'none';
+        iconPause.style.display = 'inline-block';
+      } else {
+        audio.pause();
+        iconPlay.style.display = 'inline-block';
+        iconPause.style.display = 'none';
+      }
+    });
+
+    // Stop
+    btnStop.addEventListener('click', () => {
+      audio.pause();
+      audio.currentTime = 0;
+      iconPlay.style.display = 'inline-block';
+      iconPause.style.display = 'none';
+    });
+
+    // Reset when song ends
+    audio.addEventListener('ended', () => {
+      iconPlay.style.display = 'inline-block';
+      iconPause.style.display = 'none';
+    });
+
+    // Volume Slider
+    slider.addEventListener('input', (e) => {
+      audio.volume = e.target.value;
+      if (audio.volume > 0) {
+        iconVolOn.style.display = 'inline-block';
+        iconVolOff.style.display = 'none';
+      } else {
+        iconVolOn.style.display = 'none';
+        iconVolOff.style.display = 'inline-block';
+      }
+    });
+
+    // Mute Button
+    btnMute.addEventListener('click', () => {
+      if (audio.volume > 0) {
+        lastVolume = audio.volume;
+        audio.volume = 0;
+        slider.value = 0;
+        iconVolOn.style.display = 'none';
+        iconVolOff.style.display = 'inline-block';
+      } else {
+        audio.volume = lastVolume;
+        slider.value = lastVolume;
+        iconVolOn.style.display = 'inline-block';
+        iconVolOff.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
