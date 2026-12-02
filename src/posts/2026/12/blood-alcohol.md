@@ -13,6 +13,7 @@ Drug related deaths have become more and more frequent and younger and younger p
 For five years I drank alcohol every day. Every single day. There were no exceptions. I didn't go anywhere, I just stayed at home so every day I had an access to that stuff. Of course I went to work sober, but started drinking right after getting home from work. The most horrific memory related to work was when I woke up on my couch and looked at the clock which said 9:00. I was convinced I was late from work until I slowly realised it was nine in the evening. I was so down in the hole I even imagined myself telling my boss that they got to fire me because I can't keep up anymore. It literally took 15 minutes of me to get it that I was not in trouble. Those were truly horrible minutes.
 
 <h3>So How Did It All Start?</h3>
+
  I used to be pretty strict with alcohol: I only drank on weekends if not even then. I thought that's how live should go. When I was in my late teens I used to go partying pretty much every weekend but it had slowed down by my early twenties as my friend died (not alcohol or drug related). I started to lead a calmer life. I didn't go to university parties or hang out with my old firends much. The depression had kicked in as I started university.
 
 I was wroking at the same time I went to uni. Most of the times it went all good, but sometimes I got duties I could hardly hande as being socially very limited and depressed. I had to approach people and interview them to collect data. That I just couldn't handle. I was so stressed when I knew I had to do it the next day or even if I had to do it the next week. My work results were always very poor on those duties and that stressed me even more. 
@@ -24,6 +25,7 @@ It all started pretty innocently. I drank one, maybe two or three beers after st
 Of course all this new university life, different people, cultures, different way of studying, new school subjects were very demanding, espcecially being socially limited as well as depressed. It didn't help that the alchohol was very cheap in that country. So I fell back to the old ways of handling stress. And that's when it truly started.
 
 <h3>What Was the Result?</h3>
+
 Well, this led to daily drinking. There were alcohol shops nearby and I seeked for new ones to do my shopping because I was embarrased to meet the same old cashiers every other day. It felt so good to get rid off all the stress and pressure. It kinda also helped with the depression as I got energy from alcohol to get things done, even though you might think it's the opposite. I have also started my biggest and most ambitious art projects while being more or less drunk. 
 
 I made sure I had alcohol always available at my home. I never drank alone outside, I felt it would be weird and scary, so I brought it home. I managed to keep this as a secret so nobody really knew what I was going on as I had very limited social circle. After work I planned which shop I would choose to make sure I wouldn't use just the same ones so that the cashiers wouldn't recognize me. It was all just a cover-up life. 
@@ -37,6 +39,7 @@ Anyway, the group was about being alcoholfree for a week at a time. I managed to
 After the doctors realised I didn't do too well at the group, they tried Antabuse on me. I refused as it would take the only happiness and coping mechanism I had. So I kept going for five years altogether.
 
 <h3>How Did I Stop?</h3>
+
 Long story short, I met my partner and was simply too embarrassed to drink every day. So I stopped. It wasn't even that hard because my life was filled with something else than just being by myself with my depression and anxiety. By this I don't mean it was all easy though. At times I still felt like drinking but I was able to refrain. 
 
 Thinking back this time period feels like a murky, foggy and overall gray weather with an oppressive tint. It's all blurry and filled with anxiety and hopeless depression. To be truthful, I don't know how many years I could've keep going that way. I'm so lucky that a small miracle happened and I've actually started to feel like there's more blood that alcohol running through my vessels.
