@@ -4,7 +4,7 @@ title: "If You Knew Me You Wouldn’t Like Me "
 date: 2026-11-30
 description: "Self-hatred and pity party. Nothing positive here, just whimpering myself."
 tags: posts
-categories: ["personal"] 
+categories: ["personal", "self-hatred"] 
 warning: "The post contains swearing"
 ---
 Yeah, I'm a bastard. I'm a lazy ass motherfucker. I don't have patience. I've always hated myself for who I am. Basically I'm in this world to squander its resources while others struggle just to survive. I'm never content, I want more and more materia. Most of all, I want to be cool.
