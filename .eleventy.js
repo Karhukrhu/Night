@@ -15,7 +15,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/posts/**/*.png");
   eleventyConfig.addPassthroughCopy("src/posts/**/*.gif"); 
   eleventyConfig.addPassthroughCopy("src/posts/**/*.webp");
-
+  eleventyConfig.addPassthroughCopy("src/*.js");
   // 3. Gather all unique categories for the category cloud
   eleventyConfig.addCollection("categoryList", function(collection) {
     let categorySet = new Set();

@@ -692,6 +692,13 @@ a.tag-item:hover, a.tag-item:active {
   align-items: center;    
 }
 
+@media (max-width:1250px) {
+
+  .comment-form .form-group {
+    margin-bottom: 0.5rem;
+  }
+}
+
 .comment-form label {
     font-size:30px;
   text-transform: uppercase;
@@ -775,7 +782,7 @@ button:hover {
   .comment-form .form-group {
     flex-direction: column;
     align-items: stretch; 
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.5rem;
   }
 
 
@@ -789,7 +796,6 @@ button:hover {
   .comment-form .form-group:has(textarea) {
     align-items: stretch;
   }
-
   
 }
 
@@ -1174,3 +1180,339 @@ footer {
 }
 
 
+
+
+
+
+
+/* Main */
+#c_widget {
+    box-sizing: border-box;
+    height: 100%;
+    overflow: auto;
+    padding: 20px;
+    background-attachment: fixed;
+    font-family: 'Courier New';
+    font-size: 17px;
+    color: white;
+    margin-top: 50px; 
+}
+
+@media (max-width:768px) {
+
+  #c_widget {
+    margin-top: 0px;
+    padding: 0;
+  }
+}
+
+#c_widget button, #c_widget input[type=submit] {
+  background-color:#111;
+  color:#FFF;
+  font-family:Pixel;
+  letter-spacing:1px;
+  font-size:20px;
+  border:0px;
+  padding: 10px 15px 10px 17px;
+  cursor: url("assets/cursor.png"), auto;
+}
+
+@media (max-width:768px) {
+
+  #c_widget button, #c_widget input[type=submit] {
+    font-size: 17px;
+  }
+}
+
+#c_widget button:hover, #c_widget input[type=submit]:hover {
+    background-color:#222;
+}
+#c_widget button:disabled, #c_widget input[type=submit]:disabled {opacity: 60%;}
+#c_widget button:disabled:hover, #c_widget input[type=submit]:disabled:hover {
+    color: #B766FF;
+    border: 1px solid white;
+}
+
+
+/* Input section */
+#c_inputDiv {
+    margin-bottom: 15px;
+    padding: 10px;
+}
+
+@media (max-width:768px) {
+
+  #c_inputDiv {
+    padding:0;
+  }
+}
+
+.c-label {
+  font-size:30px;
+  text-transform: uppercase;
+  font-family: Pixel;
+  margin-bottom: 0;
+  margin-bottom: 0;         
+  margin-right: 15px;      
+  color: #fff;
+  width: 300px;             
+  flex-shrink: 0; 
+  text-align: right;
+  cursor: url("assets/cursor.png"), auto;
+}
+
+@media (max-width:1250px) {
+
+  .c-label {
+    width:125px;
+  }
+}
+
+@media (max-width:768px) {
+
+  .c-label {
+    font-size: 17px;
+    width:100px;
+  }
+}
+
+
+.c-inputWrapper {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: row;     
+  align-items: center;  
+}
+
+
+.c-input {
+  background-color: #111;
+  border:0px;
+  color: #FFF;
+  padding: 10px;
+  font-family: Pixel;
+  font-size: 20px;
+  letter-spacing: 1px;
+  outline: none;
+  flex: 1;  
+  cursor: url("assets/cursor.png"), auto;
+}
+
+@media (max-width: 768px) {
+  
+  .c-input {
+    margin-top: 17px;
+    margin-top: 0;
+  }
+  
+}
+
+.c-input:focus {background-color: #222;}
+
+.c-textInput {
+    width: calc(100% - 10px);
+    max-width: 900px;
+    resize: none;
+}
+#c_submitButton {
+    display: block; 
+    margin-left: auto; 
+    margin-right: 0;
+}
+#c_replyingText {
+    color: white;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+  
+  .comment-form {
+    margin-top: 20px;
+    padding-top:0rem;
+  }
+
+  .c-label {
+    display: none;
+  }
+
+
+  .c-inputWrapper {
+    flex-direction: column;
+    align-items: stretch; 
+    margin-bottom: 0.5rem;
+  }
+
+
+  .c-input {
+    width: 100%;
+    box-sizing: border-box; 
+  }
+
+
+  #c_inputDiv:has(textarea) {
+    align-items: stretch;
+  }
+  
+}
+
+
+
+/* Comment section */
+.c-comment {
+  background-color: #111;
+  padding: 30px;
+  margin-bottom: 1rem;
+  margin-top: 50px;
+}
+
+@media (max-width:768px) {
+  .c-comment {
+  padding: 15px; 
+  }
+} 
+
+.c-reply {
+  margin-top: 30px;
+  margin-left: 30px;
+  border-left: 4px solid #333;
+  padding-left: 1rem; 
+}
+
+@media (max-width:768px) {
+  .c-reply {
+  margin-top: 15px;
+  margin-left: 15px;
+    border-left: 0px;
+    padding-left: 15px; 
+  }
+} 
+
+.c-reply:last-child {margin-bottom: 0;}
+.c-replyContainer {
+    margin: -10px;
+    margin-top: 10px;
+    padding: 10px 30px 30px 0;
+    background-color: black;
+}
+
+@media (max-width:768px) {
+  .c-replyContainer {
+    padding:5px 15px 15px 0;
+  }
+} 
+
+
+.c-name {
+    color: #FFF; font-family: Alkhemikal;display: inline-block;font-size: 22px;letter-spacing: 1px;margin:0px;vertical-align: middle !important;
+}
+
+@media (max-width:768px) {
+  .c-name {
+    font-size: 17px;
+    
+  }
+} 
+
+
+.c-site {
+    text-decoration: none;
+    margin-left:30px;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+.c-site:hover {color: white;}
+.c-timestamp {
+    color: #666; font-style: italic; font-size: 20px;letter-spacing: 1px;float:right;
+}
+
+@media (max-width:768px) {
+  .c-timestamp {
+    font-size: 15px;
+    float: none;       
+    display: block;    
+    margin-top: 5px; 
+  }
+} 
+
+.c-text {
+    margin: 0; font-size: 20px; line-height: 1.5;letter-spacing: 1px; 
+}
+
+@media (max-width:768px) {
+  .c-text {
+    font-size: 17px;
+  }
+} 
+
+/* Pagination */
+#c_pagination {text-align: center;}
+.c-replyButton {
+    margin-top: 10px;
+    margin-right: 4px;
+}
+.c-expandButton {
+    margin-top: 10px;
+    margin-left: 4px;
+}
+.c-paginationButton {
+    margin-right: 4px;
+    margin-left: 4px;
+}
+
+
+@media (max-width: 768px) {
+  /* Force the comment box to be a flex column */
+  .c-comment {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* 1. Name */
+  .c-name {
+    order: 1 !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* 2. Website */
+  .c-site {
+    order: 2 !important;
+    display: block !important;
+    width: 100% !important;
+    margin-top: 5px !important;
+    margin-left:0;
+  }
+
+  /* 3. Timestamp */
+  .c-timestamp {
+    order: 3 !important;
+    float: none !important;
+    display: block !important;
+    width: 100% !important;
+    margin-top: 5px !important;
+    text-align: left !important;
+  }
+
+  /* 4. Text */
+  .c-text {
+    order: 4 !important;
+    display: block !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+
+  /* 5. THE REPLY BOX (Push it to the bottom and fix margins) */
+  .c-replyContainer {
+    order: 5 !important; /* Forces it below the text */
+    margin: 15px 0 0 0 !important; /* Removes the negative margins that cause overlapping */
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Make sure the actual reply inside fits nicely */
+  .c-reply {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
